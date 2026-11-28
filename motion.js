@@ -103,7 +103,7 @@
     queued = 0;
     if (reduce.matches) return;
     const viewport = window.innerHeight;
-    if (canScrub()) {
+    if (canScrub() && (inRange || !observer)) {
       const rect = track.getBoundingClientRect();
       if (compact.matches) {
         // Animate as the scene enters the viewport, with no extra scroll space.
@@ -116,13 +116,13 @@
       }
       requestedFrame = Math.round(progress * (approved.frames - 1));
       section.style.setProperty('--progress', progress.toFixed(4));
-      if (inRange || !observer) startVideo();
+      startVideo();
       seek();
     }
 
     paintEditorialMotion(viewport);
     const heroProgress = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / Math.max(hero.offsetHeight, 1)));
-    hero.style.setProperty('--hero-shift', (-heroProgress * 33).toFixed(2) + 'px');
+    hero.style.setProperty('--hero-shift', (-heroProgress * 14).toFixed(2) + 'px');
     for (const item of detail) {
       // Measure the figure's untransformed layout, avoiding a feedback loop.
       const rect = item.getBoundingClientRect();
@@ -131,7 +131,7 @@
       const center = rect.top - (isHero ? 0 : previous) + rect.height * 0.5;
       if (rect.bottom < -40 || rect.top > viewport + 40) continue;
       const distance = (viewport * 0.5 - center) / viewport;
-      const limit = isHero ? 13 : (innerWidth <= 760 ? 14 : 37);
+      const limit = isHero ? 7 : (innerWidth <= 760 ? 7 : 18);
       const offset = Math.max(-limit, Math.min(limit, distance * (2 * limit)));
       item.style.setProperty('--drift', offset.toFixed(2) + 'px');
       item.dataset.driftOffset = offset.toFixed(2);
